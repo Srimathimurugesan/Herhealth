@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment | HerHealth</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Quicksand',sans-serif;
+background:linear-gradient(to bottom right,#ffe6eb,#fff0f5);
+margin:0;
+padding:0;
+}
+
+nav{
+background:#f06ea1;
+padding:15px;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+justify-content:center;
+gap:25px;
+margin:0;
+padding:0;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav ul li a:hover{
+color:#ffe5f0;
+}
+
+h2{
+text-align:center;
+color:#d63384;
+margin-top:30px;
+}
+
+form{
+background:white;
+max-width:600px;
+margin:20px auto;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(214,51,132,0.2);
+}
+
+label{
+display:block;
+margin-top:12px;
+font-weight:bold;
+color:#444;
+}
+
+input,
+select{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:8px;
+font-family:'Quicksand';
+}
+
+.doctor-list{
+display:none;
+max-width:700px;
+margin:20px auto;
+}
+
+.doctor-card{
+background:white;
+padding:15px;
+margin-bottom:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(214,51,132,0.15);
+border-left:5px solid #d63384;
+}
+
+button{
+background:#d63384;
+color:white;
+border:none;
+padding:10px;
+width:100%;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+font-family:'Quicksand';
+font-weight:bold;
+}
+
+button:hover{
+background:#b52c71;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:30px;
+width:450px;
+max-width:90%;
+border-radius:15px;
+border:3px solid #d63384;
+text-align:center;
+animation:zoomIn .4s ease;
+}
+
+.close{
+float:right;
+font-size:25px;
+cursor:pointer;
+}
+
+@keyframes zoomIn{
+from{
+transform:scale(.7);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+footer{
+background:#f06ea1;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a href="home.html">Home</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="recommendations.html">Recommendations</a></li>
+<li><a href="book-appointment.html">Book Appointment</a></li>
+<li><a href="about.html">About</a></li>
+</ul>
+</nav>
+
+<h2>Book an Appointment</h2>
+
+<form id="appointmentForm">
+
+<label>Name</label>
+<input type="text" id="name" required>
+
+<label>Email</label>
+<input type="email" id="email" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone" required>
+
+<label>Appointment Category</label>
+<select id="category" onchange="showDoctors()" required>
+<option value="">Select Category</option>
+<option value="doctor">Doctor Consultation</option>
+<option value="counselor">Mental Health Counselor</option>
+</select>
+
+<label>Mode of Appointment</label>
+<select id="mode" required>
+<option value="">Select Mode</option>
+<option>Virtual Consultation</option>
+<option>Physical Visit</option>
+</select>
+
+<label>Date</label>
+<input type="date" id="date" required>
+
+<label>Preferred Time</label>
+<select id="time" required>
+<option value="">Select Time</option>
+<option>09:00 AM</option>
+<option>10:00 AM</option>
+<option>11:00 AM</option>
+<option>12:00 PM</option>
+<option>02:00 PM</option>
+<option>03:00 PM</option>
+<option>04:00 PM</option>
+<option>05:00 PM</option>
+</select>
+
+<label>Reason for Appointment</label>
+
+<select id="reason" required>
+
+<option value="">Select Reason</option>
+
+<option>Mental Health</option>
+<option>Stress Management</option>
+<option>Anxiety Issues</option>
+<option>Depression Support</option>
+<option>Periods Problems</option>
+<option>PCOS / PCOD</option>
+<option>Fertility Issues</option>
+<option>Pregnancy Guidance</option>
+<option>Nutrition Advice</option>
+<option>Weight Management</option>
+<option>Skin Problems</option>
+<option>Hair Fall Issues</option>
+<option>Mood Swings</option>
+<option>Sleep Disorders</option>
+<option>Breast Health</option>
+<option>Fitness Guidance</option>
+<option>Low Self Confidence</option>
+<option>Inferiority Complex</option>
+<option>Safety Concerns</option>
+<option>Others</option>
+
+</select>
+
+</form>
+
+<div id="doctorList" class="doctor-list"></div>
+
+<div id="popupModal" class="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closePopup()">&times;</span>
+
+<p id="popupMessage"></p>
+
+</div>
+
+</div>
+
+<script>
+
+const doctors={
+
+doctor:[
+{name:"Dr. Priya Sharma",phone:"9876543210",rating:"4.9"},
+{name:"Dr. Lavanya R",phone:"9876543211",rating:"4.8"},
+{name:"Dr. Meera K",phone:"9876543212",rating:"4.7"},
+{name:"Dr. Hema V",phone:"9876543213",rating:"4.9"},
+{name:"Dr. Geetha P",phone:"9876543214",rating:"4.8"}
+],
+
+counselor:[
+{name:"Counselor Shalini",phone:"9123456789",rating:"4.9"},
+{name:"Counselor Anjali",phone:"9234567890",rating:"4.8"},
+{name:"Counselor Harini",phone:"9345678901",rating:"4.9"},
+{name:"Counselor Sneha",phone:"9456789012",rating:"4.7"},
+{name:"Counselor Pooja",phone:"9567890123",rating:"4.8"}
+]
+
+};
+
+function showDoctors(){
+
+const category=document.getElementById("category").value;
+
+const listDiv=document.getElementById("doctorList");
+
+listDiv.innerHTML="";
+
+if(doctors[category]){
+
+listDiv.style.display="block";
+
+doctors[category].forEach(person=>{
+
+const card=document.createElement("div");
+
+card.className="doctor-card";
+
+card.innerHTML=`
+
+<h3>${person.name}</h3>
+
+<p><strong>Phone:</strong> ${person.phone}</p>
+
+<p><strong>Rating:</strong> ⭐ ${person.rating}</p>
+
+<button onclick="confirmAppointment('${person.name}')">
+
+Book Appointment
+
+</button>
+
+`;
+
+listDiv.appendChild(card);
+
+});
+
+}
+else{
+
+listDiv.style.display="none";
+
+}
+
+}
+
+function confirmAppointment(personName){
+
+const name=document.getElementById("name").value;
+
+const mode=document.getElementById("mode").value;
+
+if(name===""){
+
+alert("Please enter your details first.");
+
+return;
+
+}
+
+const popup=document.getElementById("popupModal");
+
+const message=document.getElementById("popupMessage");
+
+message.innerHTML=`
+
+<h3 style="color:#d63384;">
+Appointment Submitted Successfully
+</h3>
+
+<p>Hello <b>${name}</b>,</p>
+
+<p>Your appointment request has been received successfully.</p>
+
+<p><b>Mode:</b> ${mode}</p>
+
+<p>
+The details of <b>${personName}</b> will be shared shortly through your registered Email or Phone Number.
+</p>
+
+<p style="color:green;">
+Thank you for choosing HerHealth ❤️
+</p>
+
+`;
+
+popup.style.display="flex";
+
+document.getElementById("appointmentForm").reset();
+
+document.getElementById("doctorList").style.display="none";
+
+}
+
+function closePopup(){
+
+document.getElementById("popupModal").style.display="none";
+
+}
+
+</script>
+
+<footer>
+<p>&copy; 2025 HerHealth. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

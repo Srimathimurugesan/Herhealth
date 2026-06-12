@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HerHealth | Services</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Quicksand',sans-serif;
+background:#fff0f5;
+margin:0;
+padding:0;
+}
+
+nav{
+background:#ff6f91;
+padding:1rem;
+position:sticky;
+top:0;
+z-index:10;
+box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+nav ul{
+display:flex;
+justify-content:center;
+list-style:none;
+gap:2rem;
+margin:0;
+padding:0;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+}
+
+nav a:hover,
+nav a.active{
+color:#ffe2ed;
+}
+
+header{
+background:linear-gradient(rgba(255,92,138,0.8),rgba(255,92,138,0.8)),
+url('https://images.unsplash.com/photo-1600147187771-dfb1f8b96263');
+background-size:cover;
+background-position:center;
+color:white;
+padding:6rem 2rem;
+text-align:center;
+animation:fadeIn 2s ease-in;
+}
+
+header h1{
+font-size:3rem;
+margin-bottom:1rem;
+}
+
+header p{
+font-size:1.2rem;
+}
+
+.services-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:2rem;
+padding:4rem 2rem;
+}
+
+.service{
+background:white;
+border-radius:20px;
+padding:2rem;
+text-align:center;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+transition:.3s;
+}
+
+.service:hover{
+transform:translateY(-10px);
+box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.service h3{
+color:#d6336c;
+margin-bottom:1rem;
+}
+
+.service p{
+color:#555;
+line-height:1.7;
+}
+
+.why-services{
+background:#ffe6ef;
+padding:60px 20px;
+text-align:center;
+}
+
+.why-services h2{
+color:#d6336c;
+margin-bottom:40px;
+}
+
+.why-container{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.why-box{
+background:white;
+padding:25px;
+width:280px;
+border-radius:20px;
+box-shadow:0 6px 18px rgba(0,0,0,0.1);
+}
+
+.why-box h3{
+color:#d6336c;
+}
+
+.cta-section{
+background:linear-gradient(to right,#ff6f91,#ff9eb5);
+padding:60px 20px;
+text-align:center;
+color:white;
+}
+
+.cta-btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 30px;
+background:white;
+color:#d6336c;
+text-decoration:none;
+font-weight:bold;
+border-radius:30px;
+transition:.3s;
+}
+
+.cta-btn:hover{
+background:#ffe5ee;
+}
+
+footer{
+background:#ff6f91;
+color:white;
+text-align:center;
+padding:1rem;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a href="home.html">Home</a></li>
+<li><a href="services.html" class="active">Services</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="recommendations.html">Recommendations</a></li>
+<li><a href="book-appointment.html">Book Appointment</a></li>
+<li><a href="about.html">About</a></li>
+</ul>
+</nav>
+
+<header>
+<h1>Our Services</h1>
+<p>Empowering Women Through Healthcare, Wellness and Support</p>
+</header>
+
+<section class="services-container">
+
+<div class="service">
+<h3>🩸 Menstrual Health Support</h3>
+<p>
+Learn about menstrual cycles, period tracking, cramps management, irregular periods and reproductive wellness.
+</p>
+</div>
+
+<div class="service">
+<h3>🧠 Mental Wellness</h3>
+<p>
+Access resources that help manage stress, anxiety, emotional challenges and mental well-being.
+</p>
+</div>
+
+<div class="service">
+<h3>👩‍⚕️ Doctor Consultation</h3>
+<p>
+Book appointments with healthcare professionals for women's health concerns and expert guidance.
+</p>
+</div>
+
+<div class="service">
+<h3>💬 Counseling Services</h3>
+<p>
+Connect with counselors for support related to stress, confidence issues and emotional wellness.
+</p>
+</div>
+
+<div class="service">
+<h3>🥗 Nutrition & Diet Guidance</h3>
+<p>
+Receive nutritional guidance that promotes hormonal balance and long-term healthy living.
+</p>
+</div>
+
+<div class="service">
+<h3>🏃 Fitness & Wellness</h3>
+<p>
+Discover fitness activities and wellness practices that improve physical and mental health.
+</p>
+</div>
+
+<div class="service">
+<h3>🛡 Women's Safety Awareness</h3>
+<p>
+Learn practical safety tips, emergency preparedness and self-protection techniques.
+</p>
+</div>
+
+<div class="service">
+<h3>💖 Self-Care Programs</h3>
+<p>
+Explore self-care routines that support emotional stability and healthy daily habits.
+</p>
+</div>
+
+<div class="service">
+<h3>🌸 PCOS & Hormonal Health</h3>
+<p>
+Access awareness resources and recommendations for managing PCOS and hormonal changes.
+</p>
+</div>
+
+<div class="service">
+<h3>📚 Health Education</h3>
+<p>
+Read informative blogs and awareness articles about preventive healthcare and wellness.
+</p>
+</div>
+
+</section>
+
+<section class="why-services">
+
+<h2>Why Choose HerHealth?</h2>
+
+<div class="why-container">
+
+<div class="why-box">
+<h3>Trusted Information</h3>
+<p>
+Reliable health resources created to support women's physical and mental wellness.
+</p>
+</div>
+
+<div class="why-box">
+<h3>Easy Accessibility</h3>
+<p>
+Access healthcare guidance, blogs and appointment services from a single platform.
+</p>
+</div>
+
+<div class="why-box">
+<h3>Holistic Wellness</h3>
+<p>
+A complete approach focusing on health, nutrition, safety and emotional well-being.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="cta-section">
+
+<h2>Take the First Step Towards Better Health</h2>
+
+<p>
+Explore wellness resources and connect with healthcare professionals through HerHealth.
+</p>
+
+<a href="book-appointment.html" class="cta-btn">
+Book Appointment
+</a>
+
+</section>
+
+<footer>
+<p>&copy; 2025 HerHealth. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

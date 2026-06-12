@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HerHealth | Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background-color: #fff0f5;
+    }
+
+    nav {
+      background-color: #ff6f91;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover, nav a.active {
+      color: #ffe2ed;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(255, 92, 138, 0.7), rgba(255, 92, 138, 0.7)), url('https://images.unsplash.com/photo-1617037701542-dc1d7dbed7e7');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      animation: fadeInDown 1.2s ease-in-out;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-top: 20px;
+      animation: fadeIn 2s ease-in-out;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+    }
+
+    section.intro {
+      padding: 3rem 1rem;
+      animation: slideUp 1.5s ease-in-out;
+    }
+
+    section.intro h2 {
+      text-align: center;
+      color: #d6336c;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    section.intro p {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #ff6f91;
+      color: white;
+      padding: 1rem;
+      margin-top: 3rem;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="recommendations.html">Recommendations</a></li>
+      <li><a href="book-appointment.html">Book Appointment</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>HerHealth</h1>
+      <p>Empowering Women Through Health, Wellness & Safety</p>
+    </div>
+  </section>
+
+  <section class="intro">
+    <h2>Welcome to HerHealth</h2>
+    <p>We are here to support every woman in her journey of health and well-being. Explore our curated health services, insightful blog posts, mental health guidance, and community-driven support built just for you. Your health matters, and we are with you—every step of the way.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 HerHealth. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
